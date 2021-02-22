@@ -74,7 +74,9 @@ export const SelectAccount = React.memo(({ onChange, filter, selected }: Props) 
             </BalanceInfoInRow>
           </SelectedOption>
         )}
-        {!selectedOption && <Empty type={'text'} placeholder={'Select account or paste account address'} />}
+        {!selectedOption && (
+          <Empty type={'text'} placeholder={'Select account or paste account address'} autoComplete="off" />
+        )}
         <ToggleButton>
           <ArrowDownIcon />
         </ToggleButton>
@@ -90,6 +92,7 @@ const SelectedOption = styled.div`
   grid-template-rows: 1fr;
   align-items: center;
   min-height: ${Sizes.accountSelectHeight};
+  max-height: ${Sizes.accountSelectHeight};
   padding: 10px 28px 10px 16px;
 `
 
