@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { Member } from '../../common/types'
+import React, { useMemo, useState } from 'react'
+import { Member, ModalState } from '../../common/types'
 import { useApi } from '../../hooks/useApi'
 import { useObservable } from '../../hooks/useObservable'
 import { AddMembershipFailureModal } from './AddMembershipFailureModal'
@@ -11,8 +11,6 @@ interface MembershipModalProps {
   onClose: () => void
 }
 
-type ModalState = 'PREPARE' | 'AUTHORIZE' | 'SUCCESS' | 'ERROR'
-
 export const AddMembershipModal = ({ onClose }: MembershipModalProps) => {
   const { api } = useApi()
   const membershipPrice = useObservable(api?.query.members.membershipPrice(), [])
@@ -23,6 +21,22 @@ export const AddMembershipModal = ({ onClose }: MembershipModalProps) => {
     setStep('AUTHORIZE')
     setParams(params)
   }
+
+  const transaction = useMemo(
+    () =>
+      transactionParams
+        ? api?.tx?.members?.buyMembership({
+            root_account: transactionParams.rootAccount.address,
+            controller_account: transactionParams.controllerAccount.address,
+            name: transactionParams.name,
+            handle: transactionParams.handle,
+            avatar_uri: transactionParams.avatarURI,
+            about: transactionParams.about,
+            referrer_id: transactionParams.referrer?.id,
+          })
+        : undefined,
+    [JSON.stringify(transactionParams)]
+  )
 
   const onDone = (result: boolean) => setStep(result ? 'SUCCESS' : 'ERROR')
 
@@ -37,6 +51,8 @@ export const AddMembershipModal = ({ onClose }: MembershipModalProps) => {
         membershipPrice={membershipPrice}
         transactionParams={transactionParams}
         onDone={onDone}
+        transaction={transaction}
+        initialSigner={transactionParams.controllerAccount}
       />
     )
   }
