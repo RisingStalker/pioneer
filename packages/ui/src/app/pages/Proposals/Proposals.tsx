@@ -15,7 +15,7 @@ import { useProposals } from '@/proposals/hooks/useProposals'
 import { ProposalsTabs } from './components/ProposalsTabs'
 
 export const Proposals = () => {
-  const { proposals, isLoading } = useProposals({ type: 'current' })
+  const { proposals, isLoading } = useProposals()
   const activities = useActivities()
 
   return (
@@ -25,15 +25,10 @@ export const Proposals = () => {
         <AddProposalButton />
         <ProposalsTabs />
       </PageHeader>
-      {isLoading ? (
-        <MainPanel>
-          <Loading />
-        </MainPanel>
-      ) : proposals.length ? (
+
+      {proposals.length || isLoading ? (
         <ContentWithSidepanel>
-          <MainPanel>
-            <ProposalList proposals={proposals} />
-          </MainPanel>
+          <MainPanel>{isLoading ? <Loading /> : <ProposalList proposals={proposals} />}</MainPanel>
           <SidePanel>
             <ActivitiesBlock activities={activities} label="Proposals Activities" />
           </SidePanel>
