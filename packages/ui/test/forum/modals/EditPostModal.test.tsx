@@ -34,7 +34,7 @@ describe('UI: EditPostModal', () => {
   let tx: any
   const modalData: ModalCallData<EditPostModalCall> = {
     post: {
-      id: '0:0',
+      id: '0',
       author: getMember('alice'),
       createdAt: '2021-07-02T04:22:13.523Z',
       text: 'Sample post text',
