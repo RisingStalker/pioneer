@@ -8,10 +8,9 @@ import { useModal } from '@/common/hooks/useModal'
 
 interface Props {
   bounty: Bounty
-  lost?: boolean
 }
 
-export const WithdrawStakeButton = React.memo(({ bounty, lost }: Props) => {
+export const WithdrawStakeButton = React.memo(({ bounty }: Props) => {
   const { t } = useTranslation('bounty')
   const { showModal } = useModal()
   const withdrawStakeModal = useCallback(() => {
@@ -25,7 +24,7 @@ export const WithdrawStakeButton = React.memo(({ bounty, lost }: Props) => {
 
   return (
     <TransactionButton style="primary" size="large" onClick={withdrawStakeModal}>
-      {lost ? t('buttons.loserWithdrawStake') : t('buttons.contributorWithdrawStake')}
+      {t('buttons.loserWithdrawStake')}
     </TransactionButton>
   )
 })
